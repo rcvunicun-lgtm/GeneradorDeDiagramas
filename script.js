@@ -45,6 +45,8 @@ for (const boton of botones) {
 }
 
 window.addEventListener("mousemove", function (event) {
+
+
     if (mousePresionado && botonSeleccionado == "boton derecho") {
 
         posicionIzquierda = parseFloat(window.getComputedStyle(objetoActual).getPropertyValue("transform").split(",")[4]);
@@ -56,6 +58,10 @@ window.addEventListener("mousemove", function (event) {
         let anchoFinal = parseFloat(objetoActual.style.width) + cantidadIncrementada;
 
         objetoActual.style.width = anchoFinal + "px";
+
+        if (event.clientX < posicionIzquierda) {
+            botonSeleccionado = "boton izquierdo";
+        }
 
     } else if (mousePresionado && botonSeleccionado == "boton izquierdo") {
 
@@ -71,7 +77,13 @@ window.addEventListener("mousemove", function (event) {
 
         objetoActual.style.width = anchoFinal + "px";
 
-        objetoActual.style.transform = `translate(${event.clientX}px,${posicionArriba}px)`;
+        if (event.clientX > posicionDerecha) {
+
+            botonSeleccionado = "boton derecho";
+        }else{
+
+            objetoActual.style.transform = `translate(${event.clientX}px,${posicionArriba}px)`;
+        }
     }
 
     else if (mousePresionado && botonSeleccionado == "boton arriba") {
@@ -86,9 +98,13 @@ window.addEventListener("mousemove", function (event) {
         let altoFinal = parseFloat(objetoActual.style.height) + cantidadIncrementada;
 
         objetoActual.style.height = altoFinal + "px";
+     
+        if (event.clientY > posicionAbajo) {
 
-        objetoActual.style.transform = `translate(${posicionIzquierda}px, ${event.clientY}px)`;
-
+            botonSeleccionado = "boton abajo";
+        }else{
+            objetoActual.style.transform = `translate(${posicionIzquierda}px, ${event.clientY}px)`;
+        }
     } else if (mousePresionado && botonSeleccionado == "boton abajo") {
         // console.log("incrementando alto");
         posicionIzquierda = parseFloat(window.getComputedStyle(objetoActual).getPropertyValue("transform").split(",")[4]);
@@ -102,6 +118,11 @@ window.addEventListener("mousemove", function (event) {
         let altoFinal = parseFloat(objetoActual.style.height) + cantidadIncrementada;
 
         objetoActual.style.height = altoFinal + "px";
+
+        if (event.clientY < posicionArriba) {
+
+            botonSeleccionado = "boton arriba";
+        }
     }
 });
 
