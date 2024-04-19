@@ -11,18 +11,24 @@
   width: 100%;
   height: 100vh;
 }
+
+/* Para utilizar el script3 puedo usar tanto las propiedades transform:translate como left y top (Esta es la forma definitiva) */
 .contenedor {
   position: absolute;
   background-color: red;
-  /* transform: translate(200px, 250px); usar esto solo si voy a escalar el elemento con el codigo que hay en script.js*/
+  transform: translate(600px, 100px);
   width: 100px;
   height: 100px;
-  left: 700px; /*usar esto solo si voy a escalar el elemento con el codigo que hay en script2.js*/
-  top: 250px; /* usar esto solo si voy a escalar el elemento con el codigo que hay en script2.js*/
+  left: 100px;
+  top: 150px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+}
+
+.contenedor h1{
+  pointer-events: none;
 }
 
 .boton {
