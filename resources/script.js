@@ -1,3 +1,11 @@
+
+/*
+    NOTA SUPER IMPORTANTE:
+
+    Para usar este script el elemento a escalar debe tener asociado la propiedad transform:translate(x,y) en los estilos CSS
+
+*/
+
 let botones = document.getElementsByClassName("boton");
 let mousePresionado = false;
 

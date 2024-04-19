@@ -4,24 +4,25 @@
   box-sizing: border-box;
 }
 
-body{
-  position: relative;
-}
 
+.contenedor-principal{
+  position: relative;
+  background-color: rgb(202, 202, 210);
+  width: 100%;
+  height: 100vh;
+}
 .contenedor {
   position: absolute;
   background-color: red;
-  transform: translate(380px, 200px);
+  /* transform: translate(200px, 250px); usar esto solo si voy a escalar el elemento con el codigo que hay en script.js*/
   width: 100px;
-  left: 0px;
-  top: 0px;
   height: 100px;
+  left: 700px; /*usar esto solo si voy a escalar el elemento con el codigo que hay en script2.js*/
+  top: 250px; /* usar esto solo si voy a escalar el elemento con el codigo que hay en script2.js*/
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-
-
 }
 
 .boton {
