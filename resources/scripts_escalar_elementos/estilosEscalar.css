@@ -18,7 +18,7 @@
 .contenedor {
   position: absolute;
   background-color: red;
-  transform: translate(600px, 100px);
+  transform: translate(100px, 100px);
   width: 100px;
   height: 100px;
   left: 100px;
@@ -38,7 +38,7 @@
   height: 30px;
   background-color: black;
   border-radius: 50%;
-
+  cursor: pointer;
 }
 .btn-arriba{
   position: absolute;
@@ -63,4 +63,28 @@
   position: absolute;
   left: calc(0% - 15px);
   top: calc(50% - 15px);
+}
+
+.btn-arriba-izquierda{
+  position: absolute;
+  left: calc(0% - 15px);
+  top: calc(0% - 15px);
+}
+
+.btn-arriba-derecha{
+  position: absolute;
+  left: calc(100% - 15px);
+  top: calc(0% - 15px);
+}
+
+.btn-abajo-izquierda{
+  position: absolute;
+  left: calc(0% - 15px);
+  top: calc(100% - 15px);
+}
+
+.btn-abajo-derecha{
+  position: absolute;
+  left: calc(100% - 15px);
+  top: calc(100% - 15px);
 }
