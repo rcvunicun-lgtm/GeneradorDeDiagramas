@@ -24,6 +24,8 @@ let posicionDerechaInicial;
 let posicionArribaInicial;
 let posicionAbajoInicial;
 
+let primerElementoSeleccionado = null;
+
 function actualizarValoresEstilos(nodoHTML) {
     nodoHTML.style.width = parseFloat(window.getComputedStyle(nodoHTML).getPropertyValue("width")) + "px";
     nodoHTML.style.height = parseFloat(window.getComputedStyle(nodoHTML).getPropertyValue("height")) + "px";
@@ -34,7 +36,8 @@ function actualizarValoresEstilos(nodoHTML) {
 
 for (const boton of botones) {
     boton.addEventListener("mousedown", function (event) {
-   
+
+        primerElementoSeleccionado = event.target;
         objetoActual = event.target.parentNode;
 
         actualizarValoresEstilos(objetoActual);
@@ -67,7 +70,6 @@ for (const boton of botones) {
 window.addEventListener("mousemove", function (event) {
  
     if (mousePresionado && botonSeleccionado == "boton derecho") {
-        // console.log(objetoActual.style.transform);
         actualizarValoresEstilos(objetoActual);
 
         let posIzqTransform = parseFloat(objetoActual.style.transform.split(",")[4]);
@@ -91,7 +93,7 @@ window.addEventListener("mousemove", function (event) {
 
             botonSeleccionado = "boton izquierdo";
         }
-        //  console.log(ancho);
+
     } else if (mousePresionado && botonSeleccionado == "boton izquierdo") {
 
         actualizarValoresEstilos(objetoActual);
@@ -110,6 +112,7 @@ window.addEventListener("mousemove", function (event) {
         objetoActual.style.left = `${parseFloat(objetoActual.style.left) - cantidadAEmpujar}px`;
 
         if (event.clientX > posicionDerecha) {
+
             posicionIzquierdaInicial = posicionDerecha;
             objetoActual.style.left = posicionIzquierdaInicial + "px";
             objetoActual.style.transform = `translate(${0}px,${parseFloat(objetoActual.style.transform.split(",")[5])}px)`;
@@ -132,6 +135,7 @@ window.addEventListener("mousemove", function (event) {
         objetoActual.style.top = `${parseFloat(objetoActual.style.top) - cantidadAEmpujar}px`;
 
         if (event.clientY > posicionAbajo) {
+
             posicionArribaInicial = posicionAbajo;
             objetoActual.style.top = posicionArribaInicial + "px";
             objetoActual.style.transform = `translate(${parseFloat(objetoActual.style.transform.split(",")[4])}px,${0}px)`;
@@ -155,13 +159,21 @@ window.addEventListener("mousemove", function (event) {
         objetoActual.style.height = `${alto + cantidadAEscalar}px`;
 
         if (event.clientY < posicionArriba) {
+
             if (posicionAbajo > posicionArribaInicial) {
+
                 posicionAbajo = posicionArribaInicial;
             }
             botonSeleccionado = "boton arriba";
         }
     }
 
+    if (contenedor_oprimido && primerElementoSeleccionado == contenedor) {
+
+        actualizarValoresEstilos(contenedor);
+        contenedor.style.transform = `translate(${(event.clientX - parseFloat(contenedor.style.left) - parseFloat(contenedor.style.width)/2)}px, ${(event.clientY - parseFloat(contenedor.style.top)) - parseFloat(contenedor.style.height) / 2}px)`;
+      
+    }
 });
 
 window.addEventListener("mouseup", function (event) {
@@ -176,3 +188,13 @@ window.addEventListener("click", function (event) {
     // console.log("Posicion en X = " + event.clientX);
     // console.log("Posicion en Y = " + event.clientY);
 });
+
+let contenedor_oprimido = false;
+let contenedor = document.getElementsByClassName("contenedor")[0];
+contenedor.addEventListener("mousedown", function (event) {
+    primerElementoSeleccionado = event.target;
+    contenedor_oprimido = true;
+
+});
+
+
