@@ -17,12 +17,12 @@
 /* Para utilizar el script3 puedo usar tanto las propiedades transform:translate como left y top (Esta es la forma definitiva) */
 .contenedor {
   position: absolute;
-  background-color: red;
-  transform: translate(100px, 100px);
-  width: 100px;
-  height: 100px;
-  left: 100px;
-  top: 150px;
+  background-color: #ff0000;
+  transform: translate(300px, 150px);
+  width: 200px;
+  height: 200px;
+  left: 350px;
+  top: 100px;
   display: flex;
   align-items: center;
   justify-content: center;

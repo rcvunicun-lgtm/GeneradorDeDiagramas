@@ -43,23 +43,59 @@ for (const boton of botones) {
         actualizarValoresEstilos(objetoActual);
 
         if (event.target.classList.contains("btn-arriba")) {
+
             let posAbjLeft = (parseFloat(objetoActual.style.top) + parseFloat(objetoActual.style.transform.split(",")[5]) + parseFloat(objetoActual.style.height));
-            posicionAbajo = posAbjLeft
+            posicionAbajo = posAbjLeft;
             botonSeleccionado = "boton arriba";
 
         } else if (event.target.classList.contains("btn-derecho")) {
+
             posicionIzquierdaInicial = parseFloat(objetoActual.style.left) + parseFloat(objetoActual.style.transform.split(",")[4]);
             botonSeleccionado = "boton derecho";
 
         } else if (event.target.classList.contains("btn-abajo")) {
+
             posicionArribaInicial = parseFloat(objetoActual.style.top) + parseFloat(objetoActual.style.transform.split(",")[5]);
             botonSeleccionado = "boton abajo";
 
         } else if (event.target.classList.contains("btn-izquierdo")) {
+
             // let posDerTransform = posIzqTransform + parseFloat(objetoActual.style.width);
             let posDerLeft = (parseFloat(objetoActual.style.left) + parseFloat(objetoActual.style.transform.split(",")[4]) + parseFloat(objetoActual.style.width));
             posicionDerecha = posDerLeft;
             botonSeleccionado = "boton izquierdo";
+        } else if (event.target.classList.contains("btn-arriba-izquierda")) {
+
+            let posAbjLeft = (parseFloat(objetoActual.style.top) + parseFloat(objetoActual.style.transform.split(",")[5]) + parseFloat(objetoActual.style.height));
+            posicionAbajo = posAbjLeft
+
+            let posDerLeft = (parseFloat(objetoActual.style.left) + parseFloat(objetoActual.style.transform.split(",")[4]) + parseFloat(objetoActual.style.width));
+            posicionDerecha = posDerLeft;
+            botonSeleccionado = "boton arriba-izquierda";
+        }
+
+        else if (event.target.classList.contains("btn-arriba-derecha")) {
+
+            let posAbjLeft = (parseFloat(objetoActual.style.top) + parseFloat(objetoActual.style.transform.split(",")[5]) + parseFloat(objetoActual.style.height));
+            posicionAbajo = posAbjLeft;
+
+            posicionIzquierdaInicial = parseFloat(objetoActual.style.left) + parseFloat(objetoActual.style.transform.split(",")[4]);
+
+            botonSeleccionado = "boton arriba-derecha";
+        } else if (event.target.classList.contains("btn-abajo-izquierda")) {
+
+            posicionArribaInicial = parseFloat(objetoActual.style.top) + parseFloat(objetoActual.style.transform.split(",")[5]);
+            let posDerLeft = (parseFloat(objetoActual.style.left) + parseFloat(objetoActual.style.transform.split(",")[4]) + parseFloat(objetoActual.style.width));
+            posicionDerecha = posDerLeft;
+
+            botonSeleccionado = "boton abajo-izquierda";
+
+        } else if (event.target.classList.contains("btn-abajo-derecha")) {
+
+            posicionArribaInicial = parseFloat(objetoActual.style.top) + parseFloat(objetoActual.style.transform.split(",")[5]);
+            posicionIzquierdaInicial = parseFloat(objetoActual.style.left) + parseFloat(objetoActual.style.transform.split(",")[4]);
+
+            botonSeleccionado = "boton abajo-derecha";
         }
 
         mousePresionado = true;
@@ -68,7 +104,7 @@ for (const boton of botones) {
 }
 
 window.addEventListener("mousemove", function (event) {
- 
+
     if (mousePresionado && botonSeleccionado == "boton derecho") {
         actualizarValoresEstilos(objetoActual);
 
@@ -119,7 +155,7 @@ window.addEventListener("mousemove", function (event) {
             botonSeleccionado = "boton derecho";
         }
     } else if (mousePresionado && botonSeleccionado == "boton arriba") {
-       
+
         actualizarValoresEstilos(objetoActual);
 
         let posArriTransform = parseFloat(objetoActual.style.transform.split(",")[5]);
@@ -148,7 +184,7 @@ window.addEventListener("mousemove", function (event) {
 
         let posArriTransform = parseFloat(objetoActual.style.transform.split(",")[5]);
         let posArriTop = parseFloat(objetoActual.style.top);
-     // let posAbajTransform = posArriTransform + parseFloat(objetoActual.style.height);
+        // let posAbajTransform = posArriTransform + parseFloat(objetoActual.style.height);
         let posAbajTop = (posArriTop + posArriTransform) + parseFloat(objetoActual.style.height);
 
         posicionArriba = posArriTransform + posArriTop;
@@ -166,13 +202,208 @@ window.addEventListener("mousemove", function (event) {
             }
             botonSeleccionado = "boton arriba";
         }
+    } else if (mousePresionado && botonSeleccionado == "boton arriba-izquierda") {
+
+        actualizarValoresEstilos(objetoActual);
+
+
+        let posArriTransform = parseFloat(objetoActual.style.transform.split(",")[5]);
+        let posArriLeft = parseFloat(objetoActual.style.top);
+
+        posicionArriba = posArriTransform + posArriLeft;
+        alto = posicionAbajo - posicionArriba;
+
+        let cantidadAEscalarArriba = posicionArriba - event.clientY;
+        objetoActual.style.height = `${alto + cantidadAEscalarArriba}px`;
+
+        let cantidadAEmpujarArriba = posicionArriba - event.clientY;
+        objetoActual.style.top = `${parseFloat(objetoActual.style.top) - cantidadAEmpujarArriba}px`;
+
+        if (event.clientY > posicionAbajo) {
+
+            posicionArribaInicial = posicionAbajo;
+            objetoActual.style.top = posicionArribaInicial + "px";
+            objetoActual.style.transform = `translate(${parseFloat(objetoActual.style.transform.split(",")[4])}px,${0}px)`;
+            botonSeleccionado = "boton abajo-izquierda";
+        }
+
+
+        let posIzqTransform = parseFloat(objetoActual.style.transform.split(",")[4]);
+        let posIzqLeft = parseFloat(objetoActual.style.left);
+
+
+        posicionIzquierda = posIzqTransform + posIzqLeft;
+        ancho = posicionDerecha - posicionIzquierda;
+
+        let cantidadAEscalarIzquierda = posicionIzquierda - event.clientX;
+        objetoActual.style.width = `${ancho + cantidadAEscalarIzquierda}px`;
+
+        let cantidadAEmpujarIzquierda = posicionIzquierda - event.clientX;
+        objetoActual.style.left = `${parseFloat(objetoActual.style.left) - cantidadAEmpujarIzquierda}px`;
+
+        if (event.clientX > posicionDerecha) {
+
+            posicionIzquierdaInicial = posicionDerecha;
+            objetoActual.style.left = posicionIzquierdaInicial + "px";
+            objetoActual.style.transform = `translate(${0}px,${parseFloat(objetoActual.style.transform.split(",")[5])}px)`;
+            botonSeleccionado = "boton arriba-derecha";
+        }
+
     }
+
+    else if (mousePresionado && botonSeleccionado == "boton arriba-derecha") {
+
+        actualizarValoresEstilos(objetoActual);
+
+        let posArriTransform = parseFloat(objetoActual.style.transform.split(",")[5]);
+        let posArriLeft = parseFloat(objetoActual.style.top);
+
+        posicionArriba = posArriTransform + posArriLeft;
+        alto = posicionAbajo - posicionArriba;
+
+        let cantidadAEscalarArriba = posicionArriba - event.clientY;
+        objetoActual.style.height = `${alto + cantidadAEscalarArriba}px`;
+
+        let cantidadAEmpujar = posicionArriba - event.clientY;
+        objetoActual.style.top = `${parseFloat(objetoActual.style.top) - cantidadAEmpujar}px`;
+
+        if (event.clientY > posicionAbajo) {
+
+            posicionArribaInicial = posicionAbajo;
+            objetoActual.style.top = posicionArribaInicial + "px";
+            objetoActual.style.transform = `translate(${parseFloat(objetoActual.style.transform.split(",")[4])}px,${0}px)`;
+            botonSeleccionado = "boton abajo-derecha";
+        }
+
+        let posIzqTransform = parseFloat(objetoActual.style.transform.split(",")[4]);
+        let posIzqLeft = parseFloat(objetoActual.style.left);
+        // let posDerTransform = posIzqTransform + parseFloat(objetoActual.style.width);
+        let posDerLeft = (posIzqLeft + posIzqTransform) + parseFloat(objetoActual.style.width);
+
+        posicionIzquierda = posIzqTransform + posIzqLeft;
+        posicionDerecha = posDerLeft;
+        ancho = posicionDerecha - posicionIzquierda;
+
+        let cantidadAEscalarDerecha = event.clientX - posicionDerecha;
+        objetoActual.style.width = `${ancho + cantidadAEscalarDerecha}px`;
+
+        if (event.clientX < posicionIzquierda) {
+
+            if (posicionDerecha > posicionIzquierdaInicial) {
+
+                posicionDerecha = posicionIzquierdaInicial;
+            }
+
+            botonSeleccionado = "boton arriba-izquierda";
+        }
+
+    } else if (mousePresionado && botonSeleccionado == "boton abajo-izquierda") {
+
+        actualizarValoresEstilos(objetoActual);
+
+        let posArriTransform = parseFloat(objetoActual.style.transform.split(",")[5]);
+        let posArriTop = parseFloat(objetoActual.style.top);
+        // let posAbajTransform = posArriTransform + parseFloat(objetoActual.style.height);
+        let posAbajTop = (posArriTop + posArriTransform) + parseFloat(objetoActual.style.height);
+
+        posicionArriba = posArriTransform + posArriTop;
+        posicionAbajo = posAbajTop;
+        alto = posicionAbajo - posicionArriba;
+
+        let cantidadAEscalarAbajo = event.clientY - posicionAbajo;
+        objetoActual.style.height = `${alto + cantidadAEscalarAbajo}px`;
+
+        if (event.clientY < posicionArriba) {
+
+            if (posicionAbajo > posicionArribaInicial) {
+
+                posicionAbajo = posicionArribaInicial;
+            }
+            botonSeleccionado = "boton arriba-izquierda";
+        }
+
+
+        let posIzqTransform = parseFloat(objetoActual.style.transform.split(",")[4]);
+        let posIzqLeft = parseFloat(objetoActual.style.left);
+
+
+        posicionIzquierda = posIzqTransform + posIzqLeft;
+        ancho = posicionDerecha - posicionIzquierda;
+
+        let cantidadAEscalarIzquierda = posicionIzquierda - event.clientX;
+        objetoActual.style.width = `${ancho + cantidadAEscalarIzquierda}px`;
+
+        let cantidadAEmpujar = posicionIzquierda - event.clientX;
+        objetoActual.style.left = `${parseFloat(objetoActual.style.left) - cantidadAEmpujar}px`;
+
+        if (event.clientX > posicionDerecha) {
+
+            posicionIzquierdaInicial = posicionDerecha;
+            objetoActual.style.left = posicionIzquierdaInicial + "px";
+            objetoActual.style.transform = `translate(${0}px,${parseFloat(objetoActual.style.transform.split(",")[5])}px)`;
+            botonSeleccionado = "boton abajo-derecha";
+        }
+
+    } else if (mousePresionado && botonSeleccionado == "boton abajo-derecha") {
+
+        actualizarValoresEstilos(objetoActual);
+
+        let posArriTransform = parseFloat(objetoActual.style.transform.split(",")[5]);
+        let posArriTop = parseFloat(objetoActual.style.top);
+        // let posAbajTransform = posArriTransform + parseFloat(objetoActual.style.height);
+        let posAbajTop = (posArriTop + posArriTransform) + parseFloat(objetoActual.style.height);
+
+        posicionArriba = posArriTransform + posArriTop;
+        posicionAbajo = posAbajTop;
+        alto = posicionAbajo - posicionArriba;
+
+        let cantidadAEscalarAbajo = event.clientY - posicionAbajo;
+        objetoActual.style.height = `${alto + cantidadAEscalarAbajo}px`;
+
+        if (event.clientY < posicionArriba) {
+
+            if (posicionAbajo > posicionArribaInicial) {
+
+                posicionAbajo = posicionArribaInicial;
+            }
+            botonSeleccionado = "boton arriba-derecha";
+        }
+
+
+        let posIzqTransform = parseFloat(objetoActual.style.transform.split(",")[4]);
+        let posIzqLeft = parseFloat(objetoActual.style.left);
+        // let posDerTransform = posIzqTransform + parseFloat(objetoActual.style.width);
+        let posDerLeft = (posIzqLeft + posIzqTransform) + parseFloat(objetoActual.style.width);
+
+        posicionIzquierda = posIzqTransform + posIzqLeft;
+        posicionDerecha = posDerLeft;
+        ancho = posicionDerecha - posicionIzquierda;
+
+        let cantidadAEscalarDerecja = event.clientX - posicionDerecha;
+        objetoActual.style.width = `${ancho + cantidadAEscalarDerecja}px`;
+
+        if (event.clientX < posicionIzquierda) {
+
+            if (posicionDerecha > posicionIzquierdaInicial) {
+
+                posicionDerecha = posicionIzquierdaInicial;
+            }
+
+            botonSeleccionado = "boton abajo-izquierda";
+        }
+
+    }
+
+
+
+
+
 
     if (contenedor_oprimido && primerElementoSeleccionado == contenedor) {
 
         actualizarValoresEstilos(contenedor);
-        contenedor.style.transform = `translate(${(event.clientX - parseFloat(contenedor.style.left) - parseFloat(contenedor.style.width)/2)}px, ${(event.clientY - parseFloat(contenedor.style.top)) - parseFloat(contenedor.style.height) / 2}px)`;
-      
+        contenedor.style.transform = `translate(${(event.clientX - parseFloat(contenedor.style.left) - parseFloat(contenedor.style.width) / 2)}px, ${(event.clientY - parseFloat(contenedor.style.top)) - parseFloat(contenedor.style.height) / 2}px)`;
+
     }
 });
 
