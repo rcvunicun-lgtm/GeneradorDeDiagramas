@@ -1,0 +1,25 @@
+.contenedor {
+  background-color: red;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 150px;
+  /* border-radius: 50%; */
+  /* Centrando el elemento */
+  margin-top: 25%;
+  margin-left: 45%;
+
+  /* Rotar elemento */
+  transform: rotateZ(0deg);
+}
+
+.guia{
+    position: absolute;
+    width: 120%;
+    height: 10px;
+    left: 0px;
+    background-color: black;
+  
+}
+
