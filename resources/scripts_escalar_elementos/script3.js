@@ -428,4 +428,31 @@ contenedor.addEventListener("mousedown", function (event) {
 
 });
 
+function obtenerCordernadasTransform(elementoHTML) {
+    // Obtener el estilo computado
+    let estilo = window.getComputedStyle(elementoHTML);
 
+    //Obtener la transformacion en forma de matrix
+    let trasformacionMatrix = estilo.getPropertyValue("transform");
+
+    //Extraer los valores de la matriz
+    let valores = trasformacionMatrix.match(/matrix\((.+)\)/)[1].split(`, `);
+
+    //Extraer los valores relevantes para la rotacion
+    let a = parseFloat(valores[0]);
+    let b = parseFloat(valores[1]);
+    let c = parseFloat(valores[2]);
+    let d = parseFloat(valores[3]);
+    let e = parseFloat(valores[4]);
+    let f = parseFloat(valores[5]);
+
+    let gradosZ = Math.atan2(b, a) * (180 / Math.PI);
+
+    let cordenadas = {
+        transformX: e,
+        transformY: f,
+        rotacionZ: parseFloat(gradosZ)
+
+    }
+    return cordenadas;
+}
