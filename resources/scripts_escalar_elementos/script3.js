@@ -394,11 +394,6 @@ window.addEventListener("mousemove", function (event) {
 
     }
 
-
-
-
-
-
     if (contenedor_oprimido && primerElementoSeleccionado == contenedor) {
 
         actualizarValoresEstilos(contenedor);
@@ -455,4 +450,9 @@ function obtenerCordernadasTransform(elementoHTML) {
 
     }
     return cordenadas;
+}
+
+//  La funcion getBoundingClientRect() obtiene las cordebadas actuales del elemeto HTML
+function obtenerCordernadasBounding(elementoHTML) {
+   return elementoHTML.getBoundingClientRect();
 }
