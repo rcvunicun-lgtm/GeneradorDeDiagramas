@@ -167,16 +167,32 @@ window.addEventListener("mousemove", function (event) {
         let altoGrados = ((parseFloat(objetoActual.style.width) / 2) * Math.tan(obtenerCordernadasTransform(objetoActual).rotacionZ * Math.PI / 180));
         // console.log(altoGrados); // Esto debería imprimir 100
 
+        // Ejemplo de uso:
+        let puntoOriginal = { x: obtenerCordernadasTransform(objetoActual).transformX + parseFloat(objetoActual.style.left) + (parseFloat(objetoActual.style.width) / 2), y: obtenerCordernadasTransform(objetoActual).transformY + parseFloat(objetoActual.style.top) };
+        let nuevoOrigen = { x: obtenerCordernadasTransform(objetoActual).transformX + parseFloat(objetoActual.style.left) + (parseFloat(objetoActual.style.width) / 2), y: obtenerCordernadasTransform(objetoActual).transformY + parseFloat(objetoActual.style.top) + (parseFloat(objetoActual.style.height) / 2) };
+        let anguloRotacion = obtenerCordernadasTransform(objetoActual).rotacionZ; // Cambiar el ángulo de rotación según sea necesario
+
+        let coordenadasRotadas = rotacionConNuevoOrigen(puntoOriginal.x, puntoOriginal.y, nuevoOrigen.x, nuevoOrigen.y, anguloRotacion);
+        // console.log("Coordenadas rotadas:", coordenadasRotadas.x, coordenadasRotadas.y);
+
+        // console.log(event.clientX + ", " +  event.clientY);
+
+        let distancia = event.clientX - coordenadasRotadas.x;
+        let nuevoAlto = (distancia * Math.tan(Math.tan(obtenerCordernadasTransform(objetoActual).rotacionZ * Math.PI / 180))) - 5;
+        // console.log(nuevoAlto);
+
+        console.log("client X = " + event.clientX + "Punto original = " + nuevoOrigen.x);
+
         // ---------------------------------------------
 
         let posArriTransform = parseFloat(objetoActual.style.transform.split(",")[5]);
         let posArriLeft = parseFloat(objetoActual.style.top);
 
-        posicionArriba = posArriTransform + posArriLeft;
+        posicionArriba = posArriTransform + posArriLeft + nuevoAlto;
         alto = posicionAbajo - posicionArriba;
 
         let cantidadAEscalar = posicionArriba - event.clientY;
-        objetoActual.style.height = `${alto + cantidadAEscalar}px`;
+        objetoActual.style.height = `${alto + cantidadAEscalar + nuevoAlto}px`;
 
         let cantidadAEmpujar = posicionArriba - event.clientY;
         objetoActual.style.top = `${parseFloat(objetoActual.style.top) - cantidadAEmpujar}px`;
