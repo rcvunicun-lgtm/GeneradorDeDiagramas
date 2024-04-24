@@ -18,7 +18,8 @@
 .contenedor {
   position: absolute;
   background-color: #ff0000;
-  transform: translate(300px, 150px) rotateZ(0deg);
+  transform: translate(200px, 350px) rotateZ(15deg);
+  transform-origin: bottom center;
   width: 200px;
   height: 200px;
   left: 350px;
@@ -27,6 +28,10 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
+}
+
+.centrado{
+  transform-origin: center;
 }
 
 .contenedor h1{
