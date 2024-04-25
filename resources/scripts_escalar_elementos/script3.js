@@ -160,7 +160,7 @@ window.addEventListener("mousemove", function (event) {
     } else if (mousePresionado && botonSeleccionado == "boton arriba") {
 
         actualizarValoresEstilos(objetoActual);
-
+        let nuevoAlto = 0;
         // ---------------------------------------------
 
 
@@ -175,16 +175,16 @@ window.addEventListener("mousemove", function (event) {
         let coordenadasRotadas = rotacionConNuevoOrigen(puntoOriginal.x, puntoOriginal.y, nuevoOrigen.x, nuevoOrigen.y, anguloRotacion);
         // console.log("Coordenadas rotadas:", coordenadasRotadas.x, coordenadasRotadas.y);
 
-        // console.log(event.clientX + ", " +  event.clientY);
-
         let distancia = event.clientX - coordenadasRotadas.x;
-        let nuevoAlto = (distancia * Math.tan(Math.tan(obtenerCordernadasTransform(objetoActual).rotacionZ * Math.PI / 180))) - 5;
-        // console.log(nuevoAlto);
 
-        console.log("client X = " + event.clientX + "Punto original = " + nuevoOrigen.x);
+        // console.log(distancia);
+        nuevoAlto = (distancia * Math.tan(obtenerCordernadasTransform(objetoActual).rotacionZ * Math.PI / 180));
+
+        // console.log(nuevoAlto);
 
         // ---------------------------------------------
 
+     
         let posArriTransform = parseFloat(objetoActual.style.transform.split(",")[5]);
         let posArriLeft = parseFloat(objetoActual.style.top);
 
