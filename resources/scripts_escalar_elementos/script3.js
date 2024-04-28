@@ -14,15 +14,15 @@ let posicionIzquierda;
 let posicionDerecha;
 let ancho;
 
-let posicionArriba;
-let posicionAbajo;
-let alto;
+let posicionSuperior;
+let posicionInferior;
+let alturaElemento;
 
 let posicionIzquierdaInicial;
 let posicionDerechaInicial;
 
-let posicionArribaInicial;
-let posicionAbajoInicial;
+let posicionSuperiorInicial;
+let posicionInferiorInicial;
 
 let primerElementoSeleccionado = null;
 
@@ -47,8 +47,7 @@ for (const boton of botones) {
 
         if (event.target.classList.contains("btn-arriba")) {
 
-            let posAbjLeft = (parseFloat(objetoActual.style.top) + parseFloat(objetoActual.style.transform.split(",")[5]) + parseFloat(objetoActual.style.height));
-            posicionAbajo = posAbjLeft;
+            posicionInferior = (parseFloat(objetoActual.style.top) + parseFloat(objetoActual.style.transform.split(",")[5]) + parseFloat(objetoActual.style.height));
             botonSeleccionado = "boton arriba";
 
         } else if (event.target.classList.contains("btn-derecho")) {
@@ -58,7 +57,7 @@ for (const boton of botones) {
 
         } else if (event.target.classList.contains("btn-abajo")) {
 
-            posicionArribaInicial = parseFloat(objetoActual.style.top) + parseFloat(objetoActual.style.transform.split(",")[5]);
+            posicionSuperiorInicial = parseFloat(objetoActual.style.top) + parseFloat(objetoActual.style.transform.split(",")[5]);
             botonSeleccionado = "boton abajo";
 
         } else if (event.target.classList.contains("btn-izquierdo")) {
@@ -87,7 +86,7 @@ for (const boton of botones) {
             botonSeleccionado = "boton arriba-derecha";
         } else if (event.target.classList.contains("btn-abajo-izquierda")) {
 
-            posicionArribaInicial = parseFloat(objetoActual.style.top) + parseFloat(objetoActual.style.transform.split(",")[5]);
+            posicionSuperiorInicial = parseFloat(objetoActual.style.top) + parseFloat(objetoActual.style.transform.split(",")[5]);
             let posDerLeft = (parseFloat(objetoActual.style.left) + parseFloat(objetoActual.style.transform.split(",")[4]) + parseFloat(objetoActual.style.width));
             posicionDerecha = posDerLeft;
 
@@ -95,7 +94,7 @@ for (const boton of botones) {
 
         } else if (event.target.classList.contains("btn-abajo-derecha")) {
 
-            posicionArribaInicial = parseFloat(objetoActual.style.top) + parseFloat(objetoActual.style.transform.split(",")[5]);
+            posicionSuperiorInicial = parseFloat(objetoActual.style.top) + parseFloat(objetoActual.style.transform.split(",")[5]);
             posicionIzquierdaInicial = parseFloat(objetoActual.style.left) + parseFloat(objetoActual.style.transform.split(",")[4]);
 
             botonSeleccionado = "boton abajo-derecha";
@@ -160,108 +159,88 @@ window.addEventListener("mousemove", function (event) {
     } else if (mousePresionado && botonSeleccionado == "boton arriba") {
 
         actualizarValoresEstilos(objetoActual);
-        let nuevoAlto = 0;
-        // ---------------------------------------------
 
+        let posiconSuperiorTransform = obtenerCordernadasTransform(objetoActual).transformY
+        let posicionSuperiorTop = parseFloat(objetoActual.style.top);
 
-        let altoGrados = ((parseFloat(objetoActual.style.width) / 2) * Math.tan(obtenerCordernadasTransform(objetoActual).rotacionZ * Math.PI / 180));
-        // console.log(altoGrados); // Esto debería imprimir 100
+        let aumentarAlturaY = 0;
+        let alturaRespectoX = 0;
+        let agregarAlturaDeX = 0;
 
-        // Ejemplo de uso:
         let puntoOriginal = { x: obtenerCordernadasTransform(objetoActual).transformX + parseFloat(objetoActual.style.left) + (parseFloat(objetoActual.style.width) / 2), y: obtenerCordernadasTransform(objetoActual).transformY + parseFloat(objetoActual.style.top) };
-        let nuevoOrigen = { x: obtenerCordernadasTransform(objetoActual).transformX + parseFloat(objetoActual.style.left) + (parseFloat(objetoActual.style.width) / 2), y: obtenerCordernadasTransform(objetoActual).transformY + parseFloat(objetoActual.style.top) + (parseFloat(objetoActual.style.height) / 2) };
-        let anguloRotacion = obtenerCordernadasTransform(objetoActual).rotacionZ; // Cambiar el ángulo de rotación según sea necesario
-
+        let nuevoOrigen = { x: obtenerCordernadasTransform(objetoActual).transformX + parseFloat(objetoActual.style.left) + (parseFloat(objetoActual.style.width) / 2), y: obtenerCordernadasTransform(objetoActual).transformY + parseFloat(objetoActual.style.top) + (parseFloat(objetoActual.style.height)) };
+        let anguloRotacion = obtenerCordernadasTransform(objetoActual).rotacionZ;
         let coordenadasRotadas = rotacionConNuevoOrigen(puntoOriginal.x, puntoOriginal.y, nuevoOrigen.x, nuevoOrigen.y, anguloRotacion);
-        // console.log("Coordenadas rotadas:", coordenadasRotadas.x, coordenadasRotadas.y);
 
-        let distancia = event.clientX - coordenadasRotadas.x;
+        aumentarAlturaY = coordenadasRotadas.y - event.clientY
 
-        // console.log(distancia);
-        nuevoAlto = (distancia * Math.tan(obtenerCordernadasTransform(objetoActual).rotacionZ * Math.PI / 180));
+        /*
+            Es necesario usar la altura respecto a X ya que cuando el elemento tiene una rotacion
+            superior a cero grados este tambien puede crecer si movemos el muse de izquierda a derecha
+        */
+        alturaRespectoX = event.clientX - coordenadasRotadas.x;
+        agregarAlturaDeX = (alturaRespectoX * Math.tan(obtenerCordernadasTransform(objetoActual).rotacionZ * Math.PI / 180));
 
-        // console.log(nuevoAlto);
+        posicionSuperior = posiconSuperiorTransform + posicionSuperiorTop;
+        alturaElemento = posicionInferior - posicionSuperior;
 
-        // ---------------------------------------------
+        objetoActual.style.height = `${alturaElemento + aumentarAlturaY + agregarAlturaDeX}px`;
+        objetoActual.style.top = `${parseFloat(objetoActual.style.top) - aumentarAlturaY - agregarAlturaDeX}px`;
 
-     
-        let posArriTransform = parseFloat(objetoActual.style.transform.split(",")[5]);
-        let posArriLeft = parseFloat(objetoActual.style.top);
+        if (event.clientY > posicionInferior) {
 
-        posicionArriba = posArriTransform + posArriLeft + nuevoAlto;
-        alto = posicionAbajo - posicionArriba;
-
-        let cantidadAEscalar = posicionArriba - event.clientY;
-        objetoActual.style.height = `${alto + cantidadAEscalar + nuevoAlto}px`;
-
-        let cantidadAEmpujar = posicionArriba - event.clientY;
-        objetoActual.style.top = `${parseFloat(objetoActual.style.top) - cantidadAEmpujar}px`;
-
-        if (event.clientY > posicionAbajo) {
-
-            posicionArribaInicial = posicionAbajo;
-            objetoActual.style.top = posicionArribaInicial + "px";
-            objetoActual.style.transform = `translate(${parseFloat(objetoActual.style.transform.split(",")[4])}px,${0}px)`;
+            posicionSuperiorInicial = posicionInferior;
+            objetoActual.style.top = posicionSuperiorInicial + "px";
+            objetoActual.style.transform = `translate(${obtenerCordernadasTransform(objetoActual).transformX}px,${0}px) rotate(${obtenerCordernadasTransform(objetoActual).rotacionZ}deg)`;
+            objetoActual.style.transformOrigin = "top center";
             botonSeleccionado = "boton abajo";
+
         }
 
     } else if (mousePresionado && botonSeleccionado == "boton abajo") {
 
         actualizarValoresEstilos(objetoActual);
 
-        // ---------------------------------------------
+        let posiconSuperiorTransform = parseFloat(objetoActual.style.transform.split(",")[5]);
+        let posicionSuperiorTop = parseFloat(objetoActual.style.top);
 
+        posicionSuperior = posiconSuperiorTransform + posicionSuperiorTop;
+        posicionInferior = (posicionSuperiorTop + posiconSuperiorTransform) + parseFloat(objetoActual.style.height);
 
-        let altoGrados = ((parseFloat(objetoActual.style.width) / 2) * Math.tan(obtenerCordernadasTransform(objetoActual).rotacionZ * Math.PI / 180));
-        // console.log(altoGrados); // Esto debería imprimir 100
+        alturaElemento = posicionInferior - posicionSuperior;
 
-        // Incrementar altura segun x
+        let cantidadAEscalar = event.clientY - posicionInferior;
+        objetoActual.style.height = `${alturaElemento + cantidadAEscalar}px`;
 
+        if (event.clientY < posicionSuperior) {
 
+            if (posicionInferior > posicionSuperiorInicial) {
 
-        // ---------------------------------------------
-
-        let posArriTransform = parseFloat(objetoActual.style.transform.split(",")[5]);
-        let posArriTop = parseFloat(objetoActual.style.top);
-        // let posAbajTransform = posArriTransform + parseFloat(objetoActual.style.height);
-        let posAbajTop = (posArriTop + posArriTransform) + parseFloat(objetoActual.style.height);
-
-        posicionArriba = posArriTransform + posArriTop;
-        posicionAbajo = posAbajTop;
-        alto = posicionAbajo - posicionArriba;
-
-        let cantidadAEscalar = event.clientY - posicionAbajo;
-        objetoActual.style.height = `${alto + cantidadAEscalar}px`;
-
-        if (event.clientY < posicionArriba) {
-
-            if (posicionAbajo > posicionArribaInicial) {
-
-                posicionAbajo = posicionArribaInicial;
+                posicionInferior = posicionSuperiorInicial;
             }
+            objetoActual.style.transformOrigin = "bottom center";
             botonSeleccionado = "boton arriba";
         }
     } else if (mousePresionado && botonSeleccionado == "boton arriba-izquierda") {
 
         actualizarValoresEstilos(objetoActual);
 
-
         let posArriTransform = parseFloat(objetoActual.style.transform.split(",")[5]);
         let posArriLeft = parseFloat(objetoActual.style.top);
 
-        posicionArriba = posArriTransform + posArriLeft;
-        alto = posicionAbajo - posicionArriba;
+        posicionSuperior = posArriTransform + posArriLeft;
+        alturaElemento = posicionInferior - posicionSuperior;
 
-        let cantidadAEscalarArriba = posicionArriba - event.clientY;
-        objetoActual.style.height = `${alto + cantidadAEscalarArriba}px`;
+        let cantidadAEscalarArriba = posicionSuperior - event.clientY;
+        objetoActual.style.height = `${alturaElemento + cantidadAEscalarArriba}px`;
 
-        let cantidadAEmpujarArriba = posicionArriba - event.clientY;
+        let cantidadAEmpujarArriba = posicionSuperior - event.clientY;
         objetoActual.style.top = `${parseFloat(objetoActual.style.top) - cantidadAEmpujarArriba}px`;
 
-        if (event.clientY > posicionAbajo) {
+        if (event.clientY > posicionInferior) {
 
-            posicionArribaInicial = posicionAbajo;
-            objetoActual.style.top = posicionArribaInicial + "px";
+            posicionSuperiorInicial = posicionInferior;
+            objetoActual.style.top = posicionSuperiorInicial + "px";
             objetoActual.style.transform = `translate(${parseFloat(objetoActual.style.transform.split(",")[4])}px,${0}px)`;
             botonSeleccionado = "boton abajo-izquierda";
         }
@@ -308,8 +287,8 @@ window.addEventListener("mousemove", function (event) {
 
         if (event.clientY > posicionAbajo) {
 
-            posicionArribaInicial = posicionAbajo;
-            objetoActual.style.top = posicionArribaInicial + "px";
+            posicionSuperiorInicial = posicionAbajo;
+            objetoActual.style.top = posicionSuperiorInicial + "px";
             objetoActual.style.transform = `translate(${parseFloat(objetoActual.style.transform.split(",")[4])}px,${0}px)`;
             botonSeleccionado = "boton abajo-derecha";
         }
@@ -354,9 +333,9 @@ window.addEventListener("mousemove", function (event) {
 
         if (event.clientY < posicionArriba) {
 
-            if (posicionAbajo > posicionArribaInicial) {
+            if (posicionAbajo > posicionSuperiorInicial) {
 
-                posicionAbajo = posicionArribaInicial;
+                posicionAbajo = posicionSuperiorInicial;
             }
             botonSeleccionado = "boton arriba-izquierda";
         }
@@ -401,9 +380,9 @@ window.addEventListener("mousemove", function (event) {
 
         if (event.clientY < posicionArriba) {
 
-            if (posicionAbajo > posicionArribaInicial) {
+            if (posicionAbajo > posicionSuperiorInicial) {
 
-                posicionAbajo = posicionArribaInicial;
+                posicionAbajo = posicionSuperiorInicial;
             }
             botonSeleccionado = "boton arriba-derecha";
         }
