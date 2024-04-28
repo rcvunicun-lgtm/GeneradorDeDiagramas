@@ -160,6 +160,8 @@ window.addEventListener("mousemove", function (event) {
 
         actualizarValoresEstilos(objetoActual);
 
+        contenedor.style.transformOrigin = "bottom center";
+
         let posiconSuperiorTransform = obtenerCordernadasTransform(objetoActual).transformY
         let posicionSuperiorTop = parseFloat(objetoActual.style.top);
 
@@ -201,16 +203,35 @@ window.addEventListener("mousemove", function (event) {
 
         actualizarValoresEstilos(objetoActual);
 
-        let posiconSuperiorTransform = parseFloat(objetoActual.style.transform.split(",")[5]);
+        contenedor.style.transformOrigin = "top center";
+
+        let posiconSuperiorTransform = obtenerCordernadasTransform(objetoActual).transformY
         let posicionSuperiorTop = parseFloat(objetoActual.style.top);
+
+        let aumentarAlturaY = 0;
+        let alturaRespectoX = 0;
+        let agregarAlturaDeX = 0;
+
+        let puntoOriginal = { x: obtenerCordernadasTransform(objetoActual).transformX + parseFloat(objetoActual.style.left) + (parseFloat(objetoActual.style.width) / 2), y: obtenerCordernadasTransform(objetoActual).transformY + parseFloat(objetoActual.style.top) + parseFloat(objetoActual.style.height)};
+        let nuevoOrigen = { x: obtenerCordernadasTransform(objetoActual).transformX + parseFloat(objetoActual.style.left) + (parseFloat(objetoActual.style.width) / 2), y: obtenerCordernadasTransform(objetoActual).transformY + parseFloat(objetoActual.style.top)};
+        let anguloRotacion = obtenerCordernadasTransform(objetoActual).rotacionZ;
+        let coordenadasRotadas = rotacionConNuevoOrigen(puntoOriginal.x, puntoOriginal.y, nuevoOrigen.x, nuevoOrigen.y, anguloRotacion);
+
+        aumentarAlturaY =  event.clientY - coordenadasRotadas.y;
+
+        /*
+            Es necesario usar la altura respecto a X ya que cuando el elemento tiene una rotacion
+            superior a cero grados este tambien puede crecer si movemos el muse de izquierda a derecha
+        */
+        alturaRespectoX = event.clientX - coordenadasRotadas.x;
+        agregarAlturaDeX = (alturaRespectoX * Math.tan(obtenerCordernadasTransform(objetoActual).rotacionZ * Math.PI / 180));
 
         posicionSuperior = posiconSuperiorTransform + posicionSuperiorTop;
         posicionInferior = (posicionSuperiorTop + posiconSuperiorTransform) + parseFloat(objetoActual.style.height);
 
         alturaElemento = posicionInferior - posicionSuperior;
 
-        let cantidadAEscalar = event.clientY - posicionInferior;
-        objetoActual.style.height = `${alturaElemento + cantidadAEscalar}px`;
+        objetoActual.style.height = `${alturaElemento + aumentarAlturaY - agregarAlturaDeX}px`;
 
         if (event.clientY < posicionSuperior) {
 
@@ -415,7 +436,8 @@ window.addEventListener("mousemove", function (event) {
     if (contenedor_oprimido && primerElementoSeleccionado == contenedor) {
 
         actualizarValoresEstilos(contenedor);
-        contenedor.style.transform = `translate(${(event.clientX - parseFloat(contenedor.style.left) - parseFloat(contenedor.style.width) / 2)}px, ${(event.clientY - parseFloat(contenedor.style.top)) - parseFloat(contenedor.style.height) / 2}px)`;
+        contenedor.style.transformOrigin = "center center";
+        contenedor.style.transform = `translate(${(event.clientX - parseFloat(contenedor.style.left) - parseFloat(contenedor.style.width) / 2)}px, ${(event.clientY - parseFloat(contenedor.style.top)) - parseFloat(contenedor.style.height) / 2}px) rotate(${obtenerCordernadasTransform(contenedor).rotacionZ}deg)`;
 
     }
 });

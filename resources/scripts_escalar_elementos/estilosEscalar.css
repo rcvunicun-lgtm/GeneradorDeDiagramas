@@ -18,8 +18,8 @@
 .contenedor {
   position: absolute;
   background-color: #ff0000;
-  transform: translate(100px, 250px) rotateZ(45deg);
-  transform-origin: bottom center ;
+  transform: translate(100px, 250px) rotateZ(0deg);
+  transform-origin: top center ;
   width: 200px;
   height: 200px;
   left: 150px;
