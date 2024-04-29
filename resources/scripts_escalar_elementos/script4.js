@@ -65,7 +65,7 @@ for (const boton of botones) {
 
             botonSeleccionado = "boton arriba-izquierda";
 
-        }else if (event.target.classList.contains("btn-arriba-derecha")) {
+        } else if (event.target.classList.contains("btn-arriba-derecha")) {
 
             botonSeleccionado = "boton arriba-derecha";
 
@@ -86,7 +86,7 @@ for (const boton of botones) {
 window.addEventListener("mousemove", function (event) {
 
     if (mousePresionado && botonSeleccionado == "boton derecho") {
-        
+
         actualizarValoresEstilos(objetoActual);
 
     } else if (mousePresionado && botonSeleccionado == "boton izquierdo") {
@@ -97,6 +97,93 @@ window.addEventListener("mousemove", function (event) {
 
         actualizarValoresEstilos(objetoActual);
 
+        let cordenadaXinicial;
+        let cordenadaXfinal;
+
+        let cordenadaYinicial;
+        let cordenadaYfinal;
+
+        let origenX = obtenerCordernadasTransform(objetoActual).transformX + parseFloat(objetoActual.style.left) + (parseFloat(objetoActual.style.width) / 2);
+        let origenY = obtenerCordernadasTransform(objetoActual).transformY + parseFloat(objetoActual.style.top) + (parseFloat(objetoActual.style.height) / 2);
+
+        let origenRotacion = obtenerCordernadasTransform(objetoActual).rotacionZ;
+
+        // --------------------------------------
+        let x1Inicial = obtenerCordernadasTransform(objetoActual).transformX + parseFloat(objetoActual.style.left);
+        let y1Inicial = obtenerCordernadasTransform(objetoActual).transformY + parseFloat(objetoActual.style.top);
+
+        let x1Rotado = rotacionConNuevoOrigen(x1Inicial, y1Inicial, origenX, origenY, origenRotacion).x;
+        let y1Rotado = rotacionConNuevoOrigen(x1Inicial, y1Inicial, origenX, origenY, origenRotacion).y;
+        // --------------------------------------
+
+        // --------------------------------------
+        let x2Inicial = obtenerCordernadasTransform(objetoActual).transformX + parseFloat(objetoActual.style.left) + (parseFloat(objetoActual.style.width) / 2);
+        let y2Inicial = obtenerCordernadasTransform(objetoActual).transformY + parseFloat(objetoActual.style.top);
+
+        let x2Rotado = rotacionConNuevoOrigen(x2Inicial, y2Inicial, origenX, origenY, origenRotacion).x;
+        let y2Rotado = rotacionConNuevoOrigen(x2Inicial, y2Inicial, origenX, origenY, origenRotacion).y;
+        // --------------------------------------
+
+        // --------------------------------------
+        let x3Inicial = obtenerCordernadasTransform(objetoActual).transformX + parseFloat(objetoActual.style.left) + parseFloat(objetoActual.style.width);
+        let y3Inicial = obtenerCordernadasTransform(objetoActual).transformY + parseFloat(objetoActual.style.top);
+
+        let x3Rotado = rotacionConNuevoOrigen(x3Inicial, y3Inicial, origenX, origenY, origenRotacion).x;
+        let y3Rotado = rotacionConNuevoOrigen(x3Inicial, y3Inicial, origenX, origenY, origenRotacion).y;
+        // --------------------------------------
+
+        // console.log(x1Rotado + " " + y1Rotado);
+        // console.log(x2Rotado + " " + y2Rotado);
+        // console.log(x3Rotado + " " + y3Rotado);
+
+        // Determina el eje dominante para la detección de posición del mouse
+        const ejeDominante = calcularEjeDominante(origenRotacion);
+
+        // Compara la posición del mouse con respecto al eje dominante
+        if (ejeDominante === 'x') {
+            if (event.clientX < x2Rotado) {
+                console.log("Está a la izquierda");
+            } else {
+                console.log("Está a la derecha");
+            }
+        } else if (ejeDominante === 'y') {
+            if (event.clientY < y2Rotado) {
+                console.log("Está arriba");
+            } else {
+                console.log("Está abajo");
+            }
+        }
+
+
+
+        // if (event.clientX <= x2Rotado) {
+        //     console.log("Esta a la izquierda");
+        //     // cordenadaXinicial = x3Rotado;
+        //     // cordenadaYinicial = y3Rotado;
+        //     // cordenadaXfinal = event.clientX;
+        //     // cordenadaYfinal = event.clientY;
+
+        //     // let ancho = cordenadaXinicial - cordenadaXfinal;
+        //     // let alto = cordenadaYinicial - cordenadaYfinal;
+        //     // let hipotenusa = Math.sqrt(Math.pow(ancho, 2) + Math.pow(alto, 2));
+        //     // let angulo = (Math.asin(ancho / hipotenusa) * 180 / Math.PI) - 90;
+        //     // let alto2 = (ancho * Math.tan(angulo * Math.PI / 180));
+
+
+
+
+        //     // console.log(cordenadaXinicial + ", " + cordenadaYinicial);
+        //     // console.log(cordenadaXfinal + ", " + cordenadaYfinal);
+        //     // console.log("Anch = " + ancho);
+        //     // console.log("Alto = " + alto);
+        //     // console.log("Hipo =" + hipotenusa);
+        //     // console.log("Angu =" + angulo);
+        //     // console.log("Alto2 =" + alto2);
+
+        // } else if (event.clientX > x2Rotado) {
+        //     console.log("Esta a la derecha");
+        // }
+
     } else if (mousePresionado && botonSeleccionado == "boton abajo") {
 
         actualizarValoresEstilos(objetoActual);
@@ -105,7 +192,7 @@ window.addEventListener("mousemove", function (event) {
 
         actualizarValoresEstilos(objetoActual);
 
-    }else if (mousePresionado && botonSeleccionado == "boton arriba-derecha") {
+    } else if (mousePresionado && botonSeleccionado == "boton arriba-derecha") {
 
         actualizarValoresEstilos(objetoActual);
 
@@ -209,3 +296,43 @@ function rotacionConNuevoOrigen(x, y, origenX, origenY, angulo) {
 
     return { x: xFinal, y: yFinal };
 }
+
+function calcularEjeDominante(angulo) {
+    // Normaliza el ángulo para asegurarse de que esté dentro del rango de 0 a 360 grados
+    angulo = (angulo + 360) % 360;
+
+    // Determina el eje dominante en función del ángulo de rotación
+    if ((angulo >= 0 && angulo < 45) || (angulo >= 315 && angulo < 360)) {
+        return 'x'; // Si el ángulo está cerca de 0 grados o 360 grados, el eje X es dominante
+    } else if (angulo >= 45 && angulo < 135) {
+        return 'y'; // Si el ángulo está cerca de 90 grados, el eje Y es dominante
+    } else if (angulo >= 135 && angulo < 225) {
+        return 'x'; // Si el ángulo está cerca de 180 grados, el eje X es dominante
+    } else {
+        return 'y'; // Si el ángulo está cerca de 270 grados, el eje Y es dominante
+    }
+}
+
+function calcularPosicionMouse(angulo, mouseX, mouseY, centroX, centroY) {
+    // Calcula la diferencia entre las coordenadas del mouse y el centro de la caja
+    const diffX = mouseX - centroX;
+    const diffY = mouseY - centroY;
+
+    // Aplica la inversa de la rotación a la diferencia para "desrotar" el vector
+    const diffXDesrotada = diffX * Math.cos(-angulo * Math.PI / 180) - diffY * Math.sin(-angulo * Math.PI / 180);
+
+    // Determina si el mouse está a la izquierda o a la derecha de la caja
+    if (diffXDesrotada < 0) {
+        return 'izquierda';
+    } else {
+        return 'derecha';
+    }
+}
+
+// Uso de la función
+// const anguloRotacion = obtenerCordernadasTransform(objetoActual).rotacionZ;
+// const resultado = calcularPosicionMouse(anguloRotacion, event.clientX, event.clientY, x2Rotado, y2Rotado);
+// console.log("El mouse está " + resultado + " de la caja.");
+
+
+
