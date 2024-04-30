@@ -1,0 +1,11 @@
+https://www.jqueryscript.net/tags.php?/jQuery%20UI/
+
+https://www.geeksforgeeks.org/jquery-ui-resizable-complete-reference/
+
+https://www.geeksforgeeks.org/jquery-ui-resizable-handles-option/
+
+https://www.jqueryscript.net/other/resize-drag-rotate-box-modeling.html
+
+https://www.jqueryscript.net/demo/resize-drag-rotate-box-modeling/
+
+https://felipemacchiz.github.io/js-box-modeling-plugin/index.html
