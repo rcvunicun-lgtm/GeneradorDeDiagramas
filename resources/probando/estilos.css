@@ -1,0 +1,37 @@
+.area-soltable {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: bisque;
+}
+
+.contenedor-principal {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    background-color: red;
+    transform: translate(350px, 250px);
+    padding: 10px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+}
+
+.contenedor-interno {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: aqua;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotateZ(30deg);
+    transform-origin: center bottom; /* Ajusta el punto de transformación al centro inferior */
+
+}
+
+.contenedor-interno > * {
+    transform: rotateZ(-30deg); /* Para contrarrestar la rotación del contenedor interno */
+}
