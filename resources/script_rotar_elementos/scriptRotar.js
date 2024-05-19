@@ -59,6 +59,7 @@ window.addEventListener("mousemove", function (event) {
             //  console.log("angulo = " + angulo);
             //  console.log("difere = " + diferencia);
         }
+        console.log(Math.abs(parseFloat(contenedor.style.rotate)));
     }
 });
 
