@@ -1,0 +1,10 @@
+.contenedor{
+    background-color: red;
+    width: 100px;
+    height: 300px;
+    position: absolute;
+    user-select: none;
+    left: 500px;
+    top: 300px;
+    transform: translate(-50%, -50%)  rotate(40deg);
+}

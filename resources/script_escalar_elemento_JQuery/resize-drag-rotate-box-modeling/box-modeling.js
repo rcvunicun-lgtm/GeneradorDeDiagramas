@@ -193,7 +193,7 @@
 
             function editingStyle(event) {
                 $('.' + settings.handlerClass).hide();
-                $(box).css('z-index', getComputedStyle(document.body).getPropertyValue('--zi-' + $(box).data('id')) );      // <= <=
+                $(box).css('z-index', getComputedStyle(document.body).getPropertyValue('--zi-' + $(box).data('id')));      // <= <=
 
                 if ($(event.target).hasClass(settings.boxSelector)) {
                     $(event.target).find('.' + settings.handlerClass).show();
